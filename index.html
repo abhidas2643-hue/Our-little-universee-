@@ -77,6 +77,32 @@
   font-size: 12px;
   letter-spacing: 2px;
   margin-top: 5px;
+.date-card {
+  width: 100%;
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid #f0c5d8;
+  border-radius: 17px;
+  background: #fff1f7;
+  color: #9d3564;
+  text-align: left;
+}
+.date-card small {
+  display: block;
+  margin-top: 7px;
+}
+.date-details {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff5fa;
+}
+.date-details img {
+  width: 100%;
+  max-width: 520px;
+  display: block;
+  margin: 14px auto;
+  border-radius: 14px;
 }
   </style>
 </head>
@@ -165,7 +191,17 @@ function updateLoveCounter() {
 
 updateLoveCounter();
 setInterval(updateLoveCounter, 1000);
-  
+
 </script>
-</body>
+<button class="date-card" onclick="document.getElementById('firstConversation').hidden = !document.getElementById('firstConversation').hidden">
+  First Conversation ❤️
+  <small>18 September 2023 · 12:47 AM</small>
+</button>
+
+<section class="date-details" id="firstConversation" hidden>
+  <h2>First Conversation ❤️</h2>
+  <p>18 September 2023 · 12:47 AM</p>
+  <p>One midnight conversation, a thousand memories, and a forever story.</p>
+  <img src="first-conversation.png" alt="Our first conversation">
+</section></body>
 </html>
