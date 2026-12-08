@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff1f7">
+<title>Our Little Universe 💓 | Shiv × Sneha</title>
+<style>
+:root{--pink:#e96b9b;--deep:#96345f;--lav:#9b8bd8;--ink:#563d50;--muted:#8d7185;--paper:#fffafd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at 12% 8%,#fff 0,transparent 27%),radial-gradient(circle at 90% 42%,#fce4f0 0,transparent 25%),linear-gradient(135deg,#fff1f7,#f1edff 58%,#fff8fb);overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.42;background-image:radial-gradient(#e88ab0 1px,transparent 1px),radial-gradient(#a99ae8 1px,transparent 1px);background-size:53px 53px,79px 79px;background-position:0 0,22px 31px}
+.wrap{position:relative;width:min(920px,92vw);margin:0 auto;padding:28px 0 60px}
+.panel{background:#ffffffd9;backdrop-filter:blur(12px);border:1px solid #fff;box-shadow:0 18px 60px #9d35641a;border-radius:30px;padding:clamp(24px,5vw,54px);text-align:center}
+.tiny{letter-spacing:.22em;text-transform:uppercase;color:#a87991;font:600 11px Arial,sans-serif}
+h1{font-size:clamp(40px,8vw,72px);line-height:1.02;color:var(--deep);font-weight:500;margin:18px 0 12px}
+.subtitle{font-size:clamp(17px,3vw,22px);color:#87677d;margin:0 auto 24px;line-height:1.55}
+.heart{font-size:34px;display:inline-block;animation:beat 1.6s infinite}
+@keyframes beat{50%{transform:scale(1.16)}}
+button{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(110deg,var(--pink),var(--lav));color:white;font:600 14px Arial,sans-serif;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 22px #d66d9b40}
+button:hover{transform:translateY(-1px)}
+.hidden{display:none!important}
+.hint{font:14px/1.7 Arial,sans-serif;color:#92758b;margin:10px auto 22px;max-width:500px}
+.question{font-size:clamp(23px,4vw,34px);color:var(--deep);margin:12px 0}
+input{width:min(390px,100%);padding:15px 17px;border:1px solid #ead2e0;border-radius:14px;background:#fffafd;font:16px Arial,sans-serif;outline:none;color:var(--ink);text-align:center}
+input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #e96b9b20}
+.error{min-height:22px;color:#b43f70;font:13px Arial,sans-serif;margin:10px}
+.home-top{padding-bottom:8px}
+.home-top h1{font-size:clamp(38px,7vw,64px)}
+.eyebrow{color:#a87991;font:600 11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:22px 0 28px}
+.nav a{color:#925875;text-decoration:none;background:#fff9fc;border:1px solid #f1dce7;border-radius:999px;padding:9px 14px;font:12px Arial,sans-serif}
+.section{margin-top:18px;text-align:left;background:#fffafd;border:1px solid #f4e4ed;border-radius:22px;padding:clamp(19px,4vw,28px);box-shadow:0 8px 26px #9d35640a}
+.section h2{font-size:clamp(22px,4vw,28px);color:var(--deep);font-weight:500;margin:0 0 10px}
+.section p{font:14px/1.8 Arial,sans-serif;color:#806b7a;margin:0}
+.quote{font-size:clamp(20px,4vw,27px)!important;line-height:1.55!important;color:#9b4d75!important;text-align:center;padding:8px 4px}
+.memory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:16px}
+.memory{min-height:132px;border:1px dashed #e6b9ce;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:15px;color:#a87991;font:13px/1.6 Arial,sans-serif;background:linear-gradient(145deg,#fff,#fff5fa)}
+.memory b{font-size:25px;margin-bottom:7px}
+.letter{font:15px/1.9 Georgia,serif!important;color:#75566b!important}
+.surprise{text-align:center;background:linear-gradient(135deg,#fff5fa,#f5f0ff)}
+#surpriseMessage{margin-top:16px;padding:16px;border-radius:16px;background:#fff;color:#9b4d75;font:16px/1.7 Georgia,serif}
+footer{text-align:center;color:#a87991;font:12px Arial,sans-serif;margin-top:26px}
+.float{position:fixed;bottom:-30px;animation:rise 10s linear infinite;opacity:.42;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:560px){.wrap{padding-top:16px}.panel{border-radius:23px}.nav{gap:7px}.nav a{padding:8px 11px}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="wrap">
+  <main class="panel" id="welcome">
+    <div class="tiny">A little world made for two</div>
+    <div class="heart">💓</div>
+    <h1>Our Little<br>Universe</h1>
+    <p class="subtitle">Shiv <span style="color:#df7aa2">×</span> Sneha</p>
+    <p class="hint">Some stories feel like home. This little universe is one of them.</p>
+    <button onclick="showGate()">Enter our universe ✨</button>
+  </main>
+
+  <main class="panel hidden" id="gate">
+    <div class="tiny">Just a little secret</div>
+    <div class="heart">💌</div>
+    <h1 style="font-size:clamp(32px,7vw,54px)">One question...</h1>
+    <div class="question">When did our story begin?</div>
+    <p class="hint">The day and time when our forever quietly began, while the world was still asleep. 🌙💓</p>
+    <input id="answer" type="text" autocomplete="off" placeholder="Your answer..." aria-label="Secret answer">
+    <div class="error" id="error"></div>
+    <button onclick="unlock()">Unlock our memories 💗</button>
+  </main>
+
+  <main class="panel hidden" id="home">
+    <header class="home-top">
+      <div class="eyebrow">A universe that belongs to us</div>
+      <div class="heart">💓</div>
+      <h1>Shiv <span style="color:#df7aa2">×</span> Sneha</h1>
+      <p class="subtitle">Different places, one little universe.<br>And a story that is still being written.</p>
+    </header>
+    <nav class="nav" aria-label="Our universe navigation">
+      <a href="#story">Our story</a><a href="#moments">Little moments</a><a href="#letter">A letter</a><a href="#promise">Our promise</a>
+    </nav>
+
+    <section class="section" id="story">
+      <h2>Once upon an us 🌙</h2>
+      <p>Somewhere between ordinary days and unexpected moments, two people became a story. This page is a tiny home for the smiles, the silly conversations, the memories, and all the chapters still waiting for us.</p>
+    </section>
+
+    <section class="section" id="moments">
+      <h2>Our little moments 📸</h2>
+      <p>A place for the pictures, videos, and tiny memories that deserve to stay close. These are just placeholders for now—we can add your chosen memories later.</p>
+      <div class="memory-grid">
+        <div class="memory"><b>📷</b><strong>Our photographs</strong><span>Favourite smiles, saved here</span></div>
+        <div class="memory"><b>🎞️</b><strong>Our videos</strong><span>Little clips, endless replay</span></div>
+        <div class="memory"><b>🌷</b><strong>Our memories</strong><span>The moments only we understand</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="letter">
+      <h2>A little letter for you 💌</h2>
+      <p class="letter">Hey Sneha,<br><br>I made this little corner of the internet for us. It may be made of pixels and words, but every part of it carries one simple thought: you matter to me. Even on ordinary days, even across the distance, I hope you always find reasons to smile. Whenever you open this page, imagine a little hug waiting here for you. 💓<br><br>Always yours,<br>Shiv</p>
+    </section>
+
+    <section class="section surprise" id="surprise">
+      <h2>A tiny surprise 🎁</h2>
+      <p>There is one little message waiting for you. Tap when you're ready.</p>
+      <div style="text-align:center;margin-top:16px"><button onclick="revealSurprise()">Open your surprise 💗</button></div>
+      <div id="surpriseMessage" class="hidden">If I could save one feeling and keep it forever, it would be the happiness of knowing you. You are my favourite notification, my softest thought, and a very special part of my universe. 💓</div>
+    </section>
+
+    <section class="section" id="promise">
+      <h2>Our little promise ✨</h2>
+      <p>More patience. More laughter. More honest conversations. More memories. And, through all the changing days, never forgetting to make each other feel loved.</p>
+    </section>
+    <footer>Made with love, for Sneha · Shiv 💓</footer>
+  </main>
+</div>
+<script>
+function showGate(){document.getElementById('welcome').classList.add('hidden');document.getElementById('gate').classList.remove('hidden')}
+function unlock(){
+  const raw=document.getElementById('answer').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  const accepted=['11feb2024402am','11february2024402am','11feb20240402am','11february20240402am','11022024402am','110220240402am','11022024402','110220240402','11feb2024402','11february2024402','11feb20240402','11february20240402'];
+  if(accepted.includes(raw)){document.getElementById('gate').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}
+  else{document.getElementById('error').textContent='Not quite… try the day and time again 💓'}
+}
+function revealSurprise(){document.getElementById('surpriseMessage').classList.remove('hidden')}
+document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+for(let i=0;i<8;i++){const el=document.createElement('div');el.className='float';el.textContent='💗';el.style.left=(Math.random()*100)+'%';el.style.animationDelay=(Math.random()*8)+'s';el.style.fontSize=(12+Math.random()*16)+'px';document.body.appendChild(el)}
+</script>
+</body>
+</html>
