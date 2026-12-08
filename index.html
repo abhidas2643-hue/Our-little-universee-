@@ -36,6 +36,48 @@
     .float{position:fixed;bottom:-30px;animation:rise 9s linear infinite;opacity:.5;pointer-events:none}
     @keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
     @media(max-width:560px){.wrap{padding-top:18px}.panel{border-radius:22px}.section{padding:18px}}
+
+/* Love Countdown */
+.love-counter {
+  margin: 25px 0;
+  padding: 25px 15px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fff0f5, #ffe0eb);
+  border: 1px solid #f5b8cd;
+  color: #9d3564;
+  text-align: center;
+}
+
+.love-counter h2 {
+  margin: 0 0 10px;
+  font-size: 25px;
+}
+
+.love-counter .timer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+
+    
+.love-counter .time-box {
+  padding: 15px 5px;
+  background: #ffffff;
+  border-radius: 14px;
+}
+
+.love-counter .time-number {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.love-counter .time-label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
   </style>
 </head>
 <body>
@@ -59,6 +101,33 @@
     <div class="tiny">Our story, our little universe</div><div class="heart">💓</div>
     <h1 style="font-size:clamp(34px,7vw,58px)">Shiv × Sneha</h1>
     <p class="subtitle">A thousand little moments. One beautiful story.</p>
+  
+<div class="love-counter">
+  <h2>Our Journey Together ❤️</h2>
+  <p>Every second with you is special, Sneha!</p>
+
+  <div class="timer">
+    <div class="time-box">
+      <div class="time-number" id="loveDays">0</div>
+      <div class="time-label">DAYS</div>
+    </div>
+    <div class="time-box">
+      <div class="time-number" id="loveHours">00</div>
+      <div class="time-label">HOURS</div>
+    </div>
+    <div class="time-box">
+      <div class="time-number" id="loveMinutes">00</div>
+      <div class="time-label">MINUTES</div>
+    </div>
+    <div class="time-box">
+      <div class="time-number" id="loveSeconds">00</div>
+      <div class="time-label">SECONDS</div>
+    </div>
+  </div>
+
+  <p>Since 11 February 2024 · 4:02 AM 💗</p>
+</div>
+    
     <section class="section"><h2>Our Story 🌙</h2><p>It began with a question, a yes, and a moment that became ours. Here's to every chapter still waiting to be written.</p></section>
     <section class="section"><h2>Our Memories 📸</h2><p>Our photos and videos will find their place here soon.</p><div class="memory-grid"><div class="memory">💓<br>Our favourite moments</div><div class="memory">🎞️<br>Little videos, big memories</div><div class="memory">🌷<br>More memories coming soon</div></div></section>
     <section class="section"><h2>A Letter for You 💌</h2><p>Hey Sneha,<br><br>This little universe is just a small way of saying that you have a special place in my world. No matter how many miles are between us, some feelings always find their way home. 💓</p></section>
@@ -77,6 +146,26 @@
   function revealSurprise(){document.getElementById('surpriseMessage').classList.remove('hidden');document.getElementById('surpriseButton').textContent='Your surprise is open 💗';document.getElementById('surpriseMessage').scrollIntoView({behavior:'smooth',block:'center'})}
   document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
   for(let i=0;i<8;i++){const el=document.createElement('div');el.className='float';el.textContent='💗';el.style.left=(Math.random()*100)+'%';el.style.animationDelay=(Math.random()*8)+'s';el.style.fontSize=(12+Math.random()*16)+'px';document.body.appendChild(el)}
+function updateLoveCounter() {
+  const startDate = new Date(2024, 1, 11, 4, 2, 0);
+  const now = new Date();
+
+  let diff = Math.max(0, now - startDate);
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById("loveDays").textContent = days;
+  document.getElementById("loveHours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("loveMinutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("loveSeconds").textContent = String(seconds).padStart(2, "0");
+}
+
+updateLoveCounter();
+setInterval(updateLoveCounter, 1000);
+  
 </script>
 </body>
 </html>
