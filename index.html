@@ -676,7 +676,9 @@ function yesLoveMe(){
     "I knew ittt! 🥹💗 I love you more than words can ever explain, Babu! You are my favourite person, my happiness and my forever. ❤️🫂";
 }
 
-function runAwayNo(){
+function runAwayNo(event){
+  if(event && event.pointerType === 'touch') return;
+
   const btn = document.getElementById('noLoveButton');
   const area = document.getElementById('loveQuestionButtons');
 
@@ -689,7 +691,6 @@ function runAwayNo(){
   btn.style.left = x + 'px';
   btn.style.top = y + 'px';
 }
-
 function noLovePunch(){
   const overlay = document.getElementById('lovePunchOverlay');
   const glove = document.getElementById('lovePunchGlove');
