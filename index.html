@@ -283,7 +283,7 @@
   </div>
 </section>
      
-<button class="date-card" type="button" onclick="toggleTwinningDay()" aria-expanded="false" id="twinningDayButton">
+<button class="date-card" type="button"  onclick="startTwinningDay()" aria-expanded="false" id="twinningDayButton">
   Our First Twinning Day 🦋
   <small>14 February 2024 · Saraswati Puja</small>
 </button>
@@ -456,14 +456,27 @@ function startLoveDay(){
   }else{
     alert("Yaad kro bby, yaad kro! 😂❤️");
   }
-}
-  function toggleTwinningDay(){
+function startTwinningDay(){
   const details=document.getElementById('twinningDay');
   const button=document.getElementById('twinningDayButton');
-  const opening=details.classList.contains('hidden');
-  details.classList.toggle('hidden');
-  button.setAttribute('aria-expanded',String(opening));
+
+  if(!details.classList.contains('hidden')){
+    details.classList.add('hidden');
+    button.setAttribute('aria-expanded','false');
+    return;
   }
+
+  const answer=prompt("Our first Twinning Day par hum dono ne kis colour ke matching outfits pehne the? 🦋💛");
+
+  if(answer===null) return;
+
+  if(answer.trim().toLowerCase()==="maroon"){
+    details.classList.remove('hidden');
+    button.setAttribute('aria-expanded','true');
+  }else{
+    alert("Bhulaakkad bauni! 🤣❤️");
+  }
+}
  function toggleFlyingKiss(){
   const contents=document.getElementById('flyingKiss');
   const button=document.getElementById('flyingKissButton');
