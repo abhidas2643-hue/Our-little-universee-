@@ -187,6 +187,57 @@
           <p>18 September 2023 · 12:47 AM</p>
           <img src="first-conversation.png" alt="Our first conversation memory">
         </section>
+     
+<button class="date-card" type="button" onclick="toggleGoldenDays()" aria-expanded="false" id="goldenDaysButton">
+  Golden Days ✨
+  <small>5 December – 14 December 2023</small>
+</button>
+
+<section class="date-details hidden" id="goldenDays" aria-label="Golden Days memory">
+  <h3>Golden Days ✨💓</h3>
+  <p>5 December – 14 December 2023</p>
+
+  <div class="golden-story">
+    <p>Hum is camp ke liye pehle se hi bahut excited the, kyunki hum sab dost saath mein NCC camp ke liye Barauni ja rahe the. Lekin meri excitement ki ek aur wajah thi—meri dost Sneha, jise shayad main tab tak like bhi karne laga tha. Aur woh bhi hum sabke saath ja rahi thi. ❤️</p>
+
+    <p>JNV se hum sabki bus Saharsa tak thi, phir wahan se train pakadni thi. Bus mein toh hum dono ki seats paas nahi ho paayi, lekin Saharsa se Barauni tak train mein hum dono ki seats ek-doosre ke bagal mein thi. Main toh bas yahi chahta tha ki woh safar kabhi khatam hi na ho.</p>
+
+    <p>Jab hum Barauni pahunche, tab tak humara saara samaan train se utara bhi nahi gaya tha aur train chal padi. Phir kya tha! Kaise-kaise jaan hatheli par rakhkar maine, Ashish aur Pradeep ne milkar saara samaan nikala.</p>
+
+    <p>Camp pahunchte hi hum ladkon ko dress na pehenne ke karan punishment mil gayi. Pata hi nahi chala ki woh din kaise guzar gaya.</p>
+
+    <p>Lekin ye camp mere liye jitna lucky raha hum dono ko kareeb laane mein, utna hi unlucky bhi raha. Main Sneha ke saath drama mein participate karna chahta tha, lekin aisa ho nahi paaya. Anchoring ke liye hum dono ne preparation ki thi, par meri kismat kharab thi—mera selection hi nahi hua. Debate mein bhi mera selection nahi hua, lekin iska mujhe zyada dukh nahi tha, kyunki meri pyaari Sneha ka selection ho gaya tha aur usne bahut achha perform kiya. ❤️</p>
+
+    <p>Phir aaya camp ka aakhri din, jab cultural programme tha. Sneha anchoring kar rahi thi aur uske saath DAV ka ek ladka tha. Mann toh kar raha tha ki us ladke ko peet doon! 😂 Us din mujhe bahut jealousy ho rahi thi. Kuch der ke liye toh mere dimaag mein ye khayal bhi aaya ki kahin main usse pyaar toh nahi kar baitha? Phir khud ko samjhaya—woh kahan aur main kahan!</p>
+
+    <p>Aur phir aaya humare camp ka last day. Us din Sneha bahut ro rahi thi. Mera mann kar raha tha ki uske paas jaun, uske aansu pochhun aur use apne seene se laga kar chup kara doon. Lekin itna haq toh mera us par tha hi nahi. Waise bhi, woh bahut emotional hai. 🥺</p>
+
+    <p>Hum sab train mein baithe aur kismat dekho, ek baar phir hum dono ki seats bagal mein hi thi. Dil garden-garden ho gaya! Hum dono baatein karte rahe, ek-doosre ko dekhte rahe aur pata hi nahi chala kab Saharsa pahunch gaye. Wahan nashta karne ke baad hum train se wapas JNV aa gaye.</p>
+
+    <p>Is camp ki sabse achhi baat ye rahi ki mujhe Sneha ke saath bahut saara waqt bitane ka mauka mila. Shayad isi wajah se aaj bhi un dino ko yaad karke chehre par muskurahat aa jaati hai.</p>
+
+    <p><strong>Shayad isiliye hum un dino ko Golden Days kehte hain. 💓</strong></p>
+    <p><em>Some journeys end, but the memories stay forever.</em></p>
+  </div>
+
+  <h3>Our Golden Memories 📸</h3>
+  <div class="memory-grid">
+    <img src="1295113325666976.jpg" alt="Memory 1" style="width:100%;max-width:none;margin:0;">
+    <img src="20231209_132216 (1).jpg" alt="Memory 2" style="width:100%;max-width:none;margin:0;">
+    <img src="20231210_214506.jpg" alt="Memory 3" style="width:100%;max-width:none;margin:0;">
+    <img src="IMG-20230820-WA0005.jpg" alt="Memory 4" style="width:100%;max-width:none;margin:0;">
+    <img src="IMG-20231201-WA0010.jpg" alt="Memory 5" style="width:100%;max-width:none;margin:0;">
+    <img src="IMG-20231211-WA0058.jpg" alt="Memory 6" style="width:100%;max-width:none;margin:0;">
+    <img src="IMG-20240225-WA0029.jpg" alt="Memory 7" style="width:100%;max-width:none;margin:0;">
+    <img src="IMG-20240705-WA0004.jpg" alt="Memory 8" style="width:100%;max-width:none;margin:0;">
+    <img src="IMG_20231210_112951_810.webp" alt="Memory 9" style="width:100%;max-width:none;margin:0;">
+    <img src="Snapchat-1024662848.jpg" alt="Memory 10" style="width:100%;max-width:none;margin:0;">
+    <img src="Snapchat-1782796314.jpg" alt="Memory 11" style="width:100%;max-width:none;margin:0;">
+    <img src="Snapchat-249256181.jpg" alt="Memory 12" style="width:100%;max-width:none;margin:0;">
+    <img src="Snapchat-692838397.jpg" alt="Memory 13" style="width:100%;max-width:none;margin:0;">
+    <img src="Snapchat-766655520 (1) (1) (1).jpg" alt="Memory 14" style="width:100%;max-width:none;margin:0;">
+  </div>
+</section>
       </div>
     </section>
 
@@ -203,7 +254,13 @@
   </main>
 </div>
 <script>
-  function toggleImportantDates(){
+  function toggleImportantDates(){ function toggleGoldenDays(){
+  const details=document.getElementById('goldenDays');
+  const button=document.getElementById('goldenDaysButton');
+  const opening=details.classList.contains('hidden');
+  details.classList.toggle('hidden');
+  button.setAttribute('aria-expanded',String(opening));
+  }
     const contents=document.getElementById('importantDatesContents');
     const button=document.getElementById('importantDatesButton');
     const opening=contents.classList.contains('hidden');
