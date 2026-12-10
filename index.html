@@ -130,10 +130,56 @@
   display: inline-block;
   transform: translateX(-100vw) scale(0.3) rotate(-60deg);
 }
+   </style> 
+    
+<!-- A Little Question -->
+<section class="important-dates" style="margin-bottom:22px;">
+  <h2>A Little Question 💌</h2>
+  <p>Ek chhota sa sawaal hai tumse, Babu... 🥺❤️</p>
 
+  <button class="folder-card" type="button"
+          onclick="toggleLoveQuestion()">
+    A Little Question 💌
+    <small>Only for my favourite person 💓</small>
+  </button>
 
+  <div id="loveQuestionContents" class="hidden"
+       style="text-align:center;padding:20px 8px;">
+    <h2>Do you love me? 🥺💗</h2>
+    <p id="loveQuestionMessage">Sach sach batana, Babu! ❤️</p>
 
-<div class="love-counter">
+    <div id="loveQuestionButtons"
+         style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;position:relative;min-height:65px;align-items:center;">
+
+      <button type="button" onclick="yesLoveMe()"
+              style="background:#e75480;color:white;border:0;border-radius:25px;padding:12px 28px;font-size:16px;">
+        YES ❤️
+      </button>
+
+      <button type="button" id="noLoveButton"
+              onpointerenter="runAwayNo(event)"
+              onpointerdown="noLovePunch()"
+              style="background:#777;color:white;border:0;border-radius:25px;padding:12px 28px;font-size:16px;">
+        NO 🙈
+      </button>
+    </div>
+  </div>
+</section>
+
+<div id="lovePunchOverlay" class="hidden"
+     style="position:fixed;inset:0;background:#0009;z-index:9999;display:flex;align-items:center;justify-content:center;">
+
+  <div id="lovePunchGlove"
+       style="position:fixed;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;opacity:0;pointer-events:none;white-space:nowrap;">
+
+    <span style="font-size:150px;line-height:1;">🥊</span>
+    <span style="font-size:17px;font-weight:bold;color:white;background:#e75480;padding:9px 15px;border-radius:20px;margin-top:-5px;">
+      Ab YES dabao Babu! 😂💓
+    </span>
+  </div>
+</div>
+  
+  <div class="love-counter">
   <h2>Our Journey Together ❤️</h2>
   <p>Every second with you is special, Sneha!</p>
 
@@ -158,8 +204,6 @@
 
   <p>Since 11 February 2024 · 4:02 AM 💗</p>
 </div>
-    
-
     <section class="important-dates">
       <h2>Important Dates 🗓️💗</h2>
       <p>Little dates, big feelings. Open a memory whenever you want to relive it.</p>
@@ -167,7 +211,7 @@
         <span class="folder-icon" aria-hidden="true">📁</span>
         <span class="folder-copy">Important Dates<small>Open our special memories 💓</small></span>
       </button>
-      <div id="importantDatesContents" class="hidden">
+    <div id="importantDatesContents" class="hidden">
         <button class="date-card" type="button" onclick="startFirstConversation()" aria-expanded="false" id="firstConversationButton">
   First Conversation ❤️
   <small>18 September 2023 · 12:47 AM</small>
