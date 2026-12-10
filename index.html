@@ -119,6 +119,31 @@
     .date-details h3{margin:0 0 8px;color:var(--deep);font:normal 22px Georgia,serif}
     .date-details p{font:14px/1.6 Arial,sans-serif;color:#806b7a}
     .date-details img{width:100%;max-width:520px;display:block;margin:14px auto;border-radius:14px}
+#noLoveButton {
+  position: relative;
+  transition: left 0.18s ease, top 0.18s ease;
+  touch-action: manipulation;
+}
+
+#lovePunchGlove {
+  animation: punchOut 0.55s ease-in-out;
+}
+
+@keyframes punchOut {
+  0% { transform: translateX(-250px) scale(0.3) rotate(-45deg); }
+  70% { transform: translateX(20px) scale(1.3) rotate(15deg); }
+  100% { transform: translateX(0) scale(1) rotate(0); }
+}
+
+.love-screen-shake {
+  animation: loveShake 0.35s ease;
+}
+
+@keyframes loveShake {
+  0%,100% { transform: translateX(0); }
+  20%,60% { transform: translateX(-8px); }
+  40%,80% { transform: translateX(8px); }
+}
   </style>
 </head>
 <body>
@@ -142,7 +167,45 @@
     <div class="tiny">Our story, our little universe</div><div class="heart">💓</div>
     <h1 style="font-size:clamp(34px,7vw,58px)">Shiv × Sneha</h1>
     <p class="subtitle">A thousand little moments. One beautiful story.</p>
-  
+<!-- A Little Question -->
+<section class="important-dates" style="margin-bottom:22px;">
+  <h2>A Little Question 💌</h2>
+  <p>Ek chhota sa sawaal hai tumse, Babu... 🥺❤️</p>
+
+  <button class="folder-card" type="button"
+          onclick="toggleLoveQuestion()">
+    A Little Question 💌
+    <small>Only for my favourite person 💓</small>
+  </button>
+
+  <div id="loveQuestionContents" class="hidden"
+       style="text-align:center;padding:20px 8px;">
+    <h2>Do you love me? 🥺💗</h2>
+    <p id="loveQuestionMessage">Sach sach batana, Babu! ❤️</p>
+
+    <div id="loveQuestionButtons"
+         style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;position:relative;min-height:65px;align-items:center;">
+      <button type="button" onclick="yesLoveMe()"
+              style="background:#e75480;color:white;border:0;border-radius:25px;padding:12px 28px;font-size:16px;">
+        YES ❤️
+      </button>
+
+      <button type="button" id="noLoveButton"
+              onpointerenter="runAwayNo()"
+              onpointerdown="runAwayNo()"
+              onclick="noLovePunch()"
+              style="background:#777;color:white;border:0;border-radius:25px;padding:12px 28px;font-size:16px;">
+        NO 🙈
+      </button>
+    </div>
+  </div>
+</section>
+
+<div id="lovePunchOverlay" class="hidden"
+     style="position:fixed;inset:0;background:#0009;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+  <div id="lovePunchGlove" style="font-size:100px;">🥊</div>
+  <h2 style="color:white;text-align:center;">Ab YES dabao Babu! 😂💓</h2>
+</div>  
 <div class="love-counter">
   <h2>Our Journey Together ❤️</h2>
   <p>Every second with you is special, Sneha!</p>
@@ -603,7 +666,47 @@ function updateLoveCounter() {
 
 updateLoveCounter();
 setInterval(updateLoveCounter, 1000);
+function toggleLoveQuestion(){
+  const box = document.getElementById('loveQuestionContents');
+  box.classList.toggle('hidden');
+}
 
+function yesLoveMe(){
+  document.getElementById('loveQuestionMessage').innerHTML =
+    "I knew ittt! 🥹💗 I love you more than words can ever explain, Babu! You are my favourite person, my happiness and my forever. ❤️🫂";
+}
+
+function runAwayNo(){
+  const btn = document.getElementById('noLoveButton');
+  const area = document.getElementById('loveQuestionButtons');
+
+  const maxX = Math.max(0, area.clientWidth - btn.offsetWidth);
+  const maxY = 55;
+
+  const x = Math.random() * maxX - maxX / 2;
+  const y = Math.random() * maxY - maxY / 2;
+
+  btn.style.left = x + 'px';
+  btn.style.top = y + 'px';
+}
+
+function noLovePunch(){
+  const overlay = document.getElementById('lovePunchOverlay');
+  const glove = document.getElementById('lovePunchGlove');
+
+  overlay.classList.remove('hidden');
+
+  glove.style.animation = 'none';
+  void glove.offsetWidth;
+  glove.style.animation = 'punchOut 0.55s ease-in-out';
+
+  document.body.classList.add('love-screen-shake');
+
+  setTimeout(() => {
+    document.body.classList.remove('love-screen-shake');
+    overlay.classList.add('hidden');
+  }, 1600);
+}
 </script>
 </body>
 </html>
