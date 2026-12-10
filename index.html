@@ -240,7 +240,7 @@
   </div>
 </section>
  
-<button class="date-card" type="button" onclick="toggleLoveDay()" aria-expanded="false" id="loveDayButton">
+<button class="date-card" type="button"  onclick="startLoveDay()" aria-expanded="false" id="loveDayButton">
   The Day We Became Us 💓
   <small>11 February 2024</small>
 </button>
@@ -436,14 +436,27 @@ function startGoldenDays(){
   }else{
     alert("Oops Jaan! Thoda aur yaad karo. 😂❤️");
   }
-}
-  function toggleLoveDay(){
+function startLoveDay(){
   const details=document.getElementById('loveDay');
   const button=document.getElementById('loveDayButton');
-  const opening=details.classList.contains('hidden');
-  details.classList.toggle('hidden');
-  button.setAttribute('aria-expanded',String(opening));
+
+  if(!details.classList.contains('hidden')){
+    details.classList.add('hidden');
+    button.setAttribute('aria-expanded','false');
+    return;
   }
+
+  const answer=prompt("11 February 2024 ko humari baaton ke beech tumne kis movie ka zikr kiya tha? 🎬❤️");
+
+  if(answer===null) return;
+
+  if(answer.trim().toLowerCase()==="andaaz"){
+    details.classList.remove('hidden');
+    button.setAttribute('aria-expanded','true');
+  }else{
+    alert("Yaad kro bby, yaad kro! 😂❤️");
+  }
+}
   function toggleTwinningDay(){
   const details=document.getElementById('twinningDay');
   const button=document.getElementById('twinningDayButton');
