@@ -77,6 +77,7 @@
   font-size: 12px;
   letter-spacing: 2px;
   margin-top: 5px;
+}
 .date-card {
   width: 100%;
   margin-top: 14px;
@@ -104,6 +105,20 @@
   margin: 14px auto;
   border-radius: 14px;
 }
+
+    .important-dates{margin-top:22px;text-align:left;background:#fffafd;border:1px solid #f4e4ed;border-radius:20px;padding:22px}
+    .important-dates h2{font-size:24px;color:var(--deep);font-weight:500;margin:0 0 8px}
+    .important-dates p{font:14px/1.7 Arial,sans-serif;color:#806b7a;margin:0}
+    .folder-card{width:100%;margin-top:14px;padding:18px;border:1px solid #f0c5d8;border-radius:17px;background:linear-gradient(145deg,#fff1f7,#fff8fc);color:#9d3564;text-align:left;display:flex;align-items:center;gap:14px;box-shadow:none}
+    .folder-icon{font-size:32px;flex:0 0 auto}
+    .folder-copy{display:block;font:600 15px/1.4 Arial,sans-serif}
+    .folder-copy small{display:block;margin-top:5px;font:12px/1.5 Arial,sans-serif;color:#92758b}
+    .date-card{width:100%;margin-top:14px;padding:17px;border:1px solid #f0c5d8;border-radius:17px;background:#fff1f7;color:#9d3564;text-align:left;display:block}
+    .date-card small{display:block;margin-top:7px;font:12px Arial,sans-serif;color:#92758b}
+    .date-details{margin-top:14px;padding:16px;border-radius:16px;background:#fff5fa;text-align:center}
+    .date-details h3{margin:0 0 8px;color:var(--deep);font:normal 22px Georgia,serif}
+    .date-details p{font:14px/1.6 Arial,sans-serif;color:#806b7a}
+    .date-details img{width:100%;max-width:520px;display:block;margin:14px auto;border-radius:14px}
   </style>
 </head>
 <body>
@@ -154,6 +169,27 @@
   <p>Since 11 February 2024 · 4:02 AM 💗</p>
 </div>
     
+
+    <section class="important-dates">
+      <h2>Important Dates 🗓️💗</h2>
+      <p>Little dates, big feelings. Open a memory whenever you want to relive it.</p>
+      <button class="folder-card" type="button" onclick="toggleImportantDates()" aria-expanded="false" id="importantDatesButton">
+        <span class="folder-icon" aria-hidden="true">📁</span>
+        <span class="folder-copy">Important Dates<small>Open our special memories 💓</small></span>
+      </button>
+      <div id="importantDatesContents" class="hidden">
+        <button class="date-card" type="button" onclick="toggleFirstConversation()" aria-expanded="false" id="firstConversationButton">
+          First Conversation ❤️
+          <small>18 September 2023 · 12:47 AM</small>
+        </button>
+        <section class="date-details hidden" id="firstConversation" aria-label="First Conversation memory">
+          <h3>First Conversation ❤️</h3>
+          <p>18 September 2023 · 12:47 AM</p>
+          <img src="first-conversation.png" alt="Our first conversation memory">
+        </section>
+      </div>
+    </section>
+
     <section class="section"><h2>Our Story 🌙</h2><p>It began with a question, a yes, and a moment that became ours. Here's to every chapter still waiting to be written.</p></section>
     <section class="section"><h2>Our Memories 📸</h2><p>Our photos and videos will find their place here soon.</p><div class="memory-grid"><div class="memory">💓<br>Our favourite moments</div><div class="memory">🎞️<br>Little videos, big memories</div><div class="memory">🌷<br>More memories coming soon</div></div></section>
     <section class="section"><h2>A Letter for You 💌</h2><p>Hey Sneha,<br><br>This little universe is just a small way of saying that you have a special place in my world. No matter how many miles are between us, some feelings always find their way home. 💓</p></section>
@@ -167,11 +203,49 @@
   </main>
 </div>
 <script>
+  function toggleImportantDates(){
+    const contents=document.getElementById('importantDatesContents');
+    const button=document.getElementById('importantDatesButton');
+    const opening=contents.classList.contains('hidden');
+    contents.classList.toggle('hidden');
+    button.setAttribute('aria-expanded',String(opening));
+  }
+  function toggleFirstConversation(){
+    const details=document.getElementById('firstConversation');
+    const button=document.getElementById('firstConversationButton');
+    const opening=details.classList.contains('hidden');
+    details.classList.toggle('hidden');
+    button.setAttribute('aria-expanded',String(opening));
+  }
   function showGate(){document.getElementById('welcome').classList.add('hidden');document.getElementById('gate').classList.remove('hidden')}
   function unlock(){const raw=document.getElementById('answer').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');const accepted=['11feb2024402am','11february2024402am','11feb20240402am','11february20240402am','11022024402am','110220240402am','11022024402','110220240402','11feb2024402','11february2024402','11feb20240402','11february20240402'];if(accepted.includes(raw)){document.getElementById('gate').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}else{document.getElementById('error').textContent='Not quite… try the day and time again 💓'}}
   function revealSurprise(){document.getElementById('surpriseMessage').classList.remove('hidden');document.getElementById('surpriseButton').textContent='Your surprise is open 💗';document.getElementById('surpriseMessage').scrollIntoView({behavior:'smooth',block:'center'})}
   document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
   for(let i=0;i<8;i++){const el=document.createElement('div');el.className='float';el.textContent='💗';el.style.left=(Math.random()*100)+'%';el.style.animationDelay=(Math.random()*8)+'s';el.style.fontSize=(12+Math.random()*16)+'px';document.body.appendChild(el)}
+function updateLoveCounter() {
+  const startDate = new Date(2024, 1, 11, 4, 2, 0);
+  const now = new Date();
+
+  let diff = Math.max(0, now - startDate);
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById("loveDays").textContent = days;
+  document.getElementById("loveHours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("loveMinutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("loveSeconds").textContent = String(seconds).padStart(2, "0");
+}
+
+updateLoveCounter();
+setInterval(updateLoveCounter, 1000);
+
+</script>
+</body>
+</html>
+yle.animationDelay=(Math.random()*8)+'s';el.style.fontSize=(12+Math.random()*16)+'px';document.body.appendChild(el)}
 function updateLoveCounter() {
   const startDate = new Date(2024, 1, 11, 4, 2, 0);
   const now = new Date();
