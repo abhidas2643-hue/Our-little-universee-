@@ -332,6 +332,43 @@
     <img src="file_0000000035b88211a4ea5840ab2207b7.png" alt="Our First Flying Kiss memory">
   </div>
 </section> 
+    <button class="date-card" type="button" onclick="toggleLipKiss()" aria-expanded="false" id="lipKissButton">
+  Our First Lip Kiss 💋
+  <small>18 March 2024</small>
+</button>
+
+<section class="date-details hidden" id="lipKiss" aria-label="Our First Lip Kiss">
+  <h3>Our First Lip Kiss 💋</h3>
+  <p>18 March 2024</p>
+
+  <div class="golden-story">
+    <p>Raat ke kareeb 12 baje the. Main so raha tha, lekin neend mein bhi mere khayalon mein bas wahi thi. Main usi ke baare mein soch raha tha. Usi waqt mere phone se Pradeep, Akku se baat kar raha tha. Aur tabhi achanak uska call aa gaya.</p>
+
+    <p>Uska call dekhte hi meri khushi ka koi thikana nahi raha. Phir humne Instagram par baatein ki aur uske baad video call par aa gaye.</p>
+
+    <p>Mujhe itna emotional feel ho raha tha ki meri aankhon mein aansu aa gaye. Main ro raha tha aur phir use bhi rona aa gaya. Shayad hum dono ke dil mein bahut kuch tha, jo lafzon mein kehna aasaan nahi tha. ❤️</p>
+
+    <p>Kuch der tak humne baatein ki. Phir main paani lene ke bahane chapakal par gaya, taaki uski window ke paas jaakar usse mil sakun.</p>
+
+    <p>Aur phir woh moment aaya... Main usse mila, use touch kiya aur sabse pehle uske forehead par kiss ki. ❤️ Phir main wapas aa gaya.</p>
+
+    <p>Lekin shayad mera mann abhi bhara nahi tha. Kuch der baad main dobara usse milne gaya. Aur is baar... humne apni first lip kiss ki. 💋</p>
+
+    <p>Bhai, sach mein! Woh meri life ke sabse khoobsurat moments mein se ek tha. Main itna khush tha ki bata bhi nahi sakta. Dil se bas ek hi baat nikal rahi thi—<strong>Thanks to God for that beautiful moment. ❤️🙏</strong></p>
+
+    <p>Wahan se use chhodkar aane ka bilkul mann nahi kar raha tha. Bas mann kar raha tha ki waqt yahin ruk jaaye aur main uske saath wahi reh jaun.</p>
+
+    <p>Kaash mere paas koi magical power hoti, jisse main waqt ko rok sakta. Phir na woh pal kabhi khatam hota aur na hi mujhe usse door aana padta. Hum dono hamesha wahin, ek-doosre ke saath reh jaate.</p>
+
+    <p><strong>18 March 2024 — The night that gave me one of my happiest memories. 💋❤️</strong></p>
+    <p><em>Kaash waqt tham jaata, aur woh raat kabhi khatam hi na hoti...</em></p>
+    <p><strong>Love you, my Jaan! 😘💓</strong></p>
+  </div>
+
+  <div class="memory-grid">
+    <img src="file_000000006c2c81faa3e9c08de03cbb08.png" alt="Our First Lip Kiss">
+  </div>
+</section> 
       </div>
     </section>
 
@@ -390,6 +427,13 @@ function toggleGoldenDays(){
   contents.classList.toggle('hidden');
   button.setAttribute('aria-expanded',String(opening));
  } 
+ function toggleLipKiss(){
+  const contents=document.getElementById('lipKiss');
+  const button=document.getElementById('lipKissButton');
+  const opening=contents.classList.contains('hidden');
+  contents.classList.toggle('hidden');
+  button.setAttribute('aria-expanded',String(opening));
+ }
   function showGate(){document.getElementById('welcome').classList.add('hidden');document.getElementById('gate').classList.remove('hidden')}
   function unlock(){const raw=document.getElementById('answer').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');const accepted=['11feb2024402am','11february2024402am','11feb20240402am','11february20240402am','11022024402am','110220240402am','11022024402','110220240402','11feb2024402','11february2024402','11feb20240402','11february20240402'];if(accepted.includes(raw)){document.getElementById('gate').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}else{document.getElementById('error').textContent='Not quite… try the day and time again 💓'}}
   function revealSurprise(){document.getElementById('surpriseMessage').classList.remove('hidden');document.getElementById('surpriseButton').textContent='Your surprise is open 💗';document.getElementById('surpriseMessage').scrollIntoView({behavior:'smooth',block:'center'})}
