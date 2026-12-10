@@ -178,8 +178,7 @@
         <span class="folder-copy">Important Dates<small>Open our special memories 💓</small></span>
       </button>
       <div id="importantDatesContents" class="hidden">
-        <button class="date-card" type="button" onclick="toggleFirstConversation()" aria-expanded="false" id="firstConversationButton">
-          First Conversation ❤️
+        <button class="date-card" type="button" onclick="startFirstConversation()" aria-expanded="false" id="firstConversationButton">
           <small>18 September 2023 · 12:47 AM</small>
         </button>
         <section class="date-details hidden" id="firstConversation" aria-label="First Conversation memory">
@@ -392,13 +391,29 @@
     contents.classList.toggle('hidden');
     button.setAttribute('aria-expanded',String(opening));
   }
-  function toggleFirstConversation(){
+  
+function startFirstConversation(){
   const details=document.getElementById('firstConversation');
-const button=document.getElementById('firstConversationButton');
-const opening=details.classList.contains('hidden');
-details.classList.toggle('hidden');
-button.setAttribute('aria-expanded',String(opening));
+  const button=document.getElementById('firstConversationButton');
+
+  if(!details.classList.contains('hidden')){
+    details.classList.add('hidden');
+    button.setAttribute('aria-expanded','false');
+    return;
   }
+
+  const answer=prompt("What was the first nickname you gave me? 🥺💓");
+
+  if(answer===null) return;
+
+  if(answer.trim().toLowerCase()==="nobita"){
+    details.classList.remove('hidden');
+    button.setAttribute('aria-expanded','true');
+  }else{
+    alert("Oops Jaan! Thoda aur yaad karo. 😂❤️");
+  }
+}
+
 function toggleGoldenDays(){
   const details=document.getElementById('goldenDays');
   const button=document.getElementById('goldenDaysButton');
