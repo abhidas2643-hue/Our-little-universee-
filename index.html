@@ -130,7 +130,30 @@
   display: inline-block;
   transform: translateX(-100vw) scale(0.3) rotate(-60deg);
 }
-   </style> 
+   </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <section id="welcome" class="panel">
+      <div class="tiny">A little universe made with love</div>
+      <div class="heart">💓</div>
+      <h1>Our Little Universe</h1>
+      <p class="subtitle">Shiv × Sneha</p>
+      <button type="button" onclick="showGate()">Enter Our Little Universe 💗</button>
+    </section>
+
+    <section id="gate" class="panel hidden">
+      <div class="tiny">One little memory</div>
+      <h1>Just one question 💌</h1>
+      <p class="subtitle">Enter the special date and time to unlock our memories.</p>
+      <input id="answer" type="text" placeholder="Enter the date and time" autocomplete="off">
+      <p id="error" class="error" aria-live="polite"></p>
+      <button type="button" onclick="unlock()">Unlock 💓</button>
+    </section>
+
+    <main id="home" class="hidden">
+ 
     
 <!-- A Little Question -->
 <section class="important-dates" style="margin-bottom:22px;">
