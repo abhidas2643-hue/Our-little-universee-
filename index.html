@@ -189,7 +189,7 @@
           <img src="first-conversation.png" alt="Our first conversation memory">
         </section>
      
-<button class="date-card" type="button" onclick="toggleGoldenDays()" aria-expanded="false" id="goldenDaysButton">
+<button class="date-card" type="button" onclick="startGoldenDays()" aria-expanded="false" id="goldenDaysButton">
   Golden Days ✨
   <small>5 December – 14 December 2023</small>
 </button>
@@ -416,12 +416,26 @@ function startFirstConversation(){
   }
 }
 
-function toggleGoldenDays(){
+function startGoldenDays(){
   const details=document.getElementById('goldenDays');
   const button=document.getElementById('goldenDaysButton');
-  const opening=details.classList.contains('hidden');
-  details.classList.toggle('hidden');
-  button.setAttribute('aria-expanded',String(opening));
+
+  if(!details.classList.contains('hidden')){
+    details.classList.add('hidden');
+    button.setAttribute('aria-expanded','false');
+    return;
+  }
+
+  const answer=prompt("What did we call those special days of December 2023? ✨");
+
+  if(answer===null) return;
+
+  if(answer.trim().toLowerCase()==="golden days"){
+    details.classList.remove('hidden');
+    button.setAttribute('aria-expanded','true');
+  }else{
+    alert("Oops Jaan! Thoda aur yaad karo. 😂❤️");
+  }
 }
   function toggleLoveDay(){
   const details=document.getElementById('loveDay');
