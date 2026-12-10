@@ -332,12 +332,7 @@ function toggleGoldenDays(){
   details.classList.toggle('hidden');
   button.setAttribute('aria-expanded',String(opening));
   }
-  <button class="date-card" type="button" onclick="toggleTwinningDay()" aria-expanded="false" id="twinningDayButton">
-  Our First Twinning Day 🦋
-  <small>14 February 2024 · Saraswati Puja</small>
-</button>
-
-
+  
   function showGate(){document.getElementById('welcome').classList.add('hidden');document.getElementById('gate').classList.remove('hidden')}
   function unlock(){const raw=document.getElementById('answer').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');const accepted=['11feb2024402am','11february2024402am','11feb20240402am','11february20240402am','11022024402am','110220240402am','11022024402','110220240402','11feb2024402','11february2024402','11feb20240402','11february20240402'];if(accepted.includes(raw)){document.getElementById('gate').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}else{document.getElementById('error').textContent='Not quite… try the day and time again 💓'}}
   function revealSurprise(){document.getElementById('surpriseMessage').classList.remove('hidden');document.getElementById('surpriseButton').textContent='Your surprise is open 💗';document.getElementById('surpriseMessage').scrollIntoView({behavior:'smooth',block:'center'})}
