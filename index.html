@@ -124,15 +124,30 @@
   transition: left 0.18s ease, top 0.18s ease;
   touch-action: manipulation;
 }
-
 #lovePunchGlove {
-  animation: punchOut 0.55s ease-in-out;
+  font-size: 125px !important;
+  filter: drop-shadow(0 12px 12px #0009);
+  display: inline-block;
+  transform: translateX(-100vw) scale(0.3) rotate(-60deg);
 }
 
-@keyframes punchOut {
-  0% { transform: translateX(-250px) scale(0.3) rotate(-45deg); }
-  70% { transform: translateX(20px) scale(1.3) rotate(15deg); }
-  100% { transform: translateX(0) scale(1) rotate(0); }
+#lovePunchOverlay:not(.hidden) #lovePunchGlove {
+  animation: deadlyPunch 0.65s cubic-bezier(.15,.8,.3,1) forwards;
+}
+
+@keyframes deadlyPunch {
+  0% {
+    transform: translate(-100vw, 80px) scale(0.3) rotate(-60deg);
+  }
+  65% {
+    transform: translate(0, 0) scale(1.6) rotate(15deg);
+  }
+  82% {
+    transform: translate(15px, 0) scale(1.25) rotate(-8deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1.4) rotate(0deg);
+  }
 }
 
 .love-screen-shake {
@@ -706,14 +721,16 @@ function noLovePunch(){
 
   glove.style.animation = 'none';
   void glove.offsetWidth;
-  glove.style.animation = 'punchOut 0.55s ease-in-out';
+  glove.style.animation = '';
 
+  document.body.classList.remove('love-screen-shake');
+  void document.body.offsetWidth;
   document.body.classList.add('love-screen-shake');
 
   setTimeout(() => {
     document.body.classList.remove('love-screen-shake');
     overlay.classList.add('hidden');
-  }, 1600);
+  }, 1800);
 }
 </script>
 </body>
