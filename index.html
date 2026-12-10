@@ -311,6 +311,27 @@
     <img src="1707894586597~2.jpg" alt="Our matching outfits">
   </div>
 </section>  
+    <button class="date-card" type="button" onclick="toggleFlyingKiss()" aria-expanded="false" id="flyingKissButton">
+  Our First Flying Kiss 💋
+  <small>6 March 2024</small>
+</button>
+
+<section class="date-details hidden" id="flyingKiss" aria-label="Our First Flying Kiss">
+  <h3>Our First Flying Kiss 💋</h3>
+  <p>6 March 2024</p>
+
+  <div class="golden-story">
+    <p>Us din main hand pump ke paas khada tha.pt krne ke baad . Tabhi Sneha wahan se guzri. Usne white NCC T-shirt pehni hui thi.</p>
+    <p>Aur phir usne mujhe ek flying kiss di! 💋❤️</p>
+    <p>Woh toh apni raah chali gayi, lekin main wahi khada reh gaya. Dil mein ek alag hi khushi thi. 😂</p>
+    <p>Wo toh bas ek flying kiss dekar chali gayi, lekin mere liye woh chhota-sa moment poore din ki sabse badi khushi ban gaya. Shayad use andaaza bhi nahi tha ki uski ek chhoti-si gesture ne mujhe kitna khush kar diya tha.</p>
+    <p><strong>Ek chhoti-si kiss, aur dher saari khushiyan. 💓</strong></p>
+  </div>
+
+  <div class="memory-grid">
+    <img src="file_0000000035b88211a4ea5840ab2207b7.png" alt="Our First Flying Kiss memory">
+  </div>
+</section> 
       </div>
     </section>
 
@@ -362,7 +383,13 @@ function toggleGoldenDays(){
   details.classList.toggle('hidden');
   button.setAttribute('aria-expanded',String(opening));
   }
-  
+ function toggleFlyingKiss(){
+  const contents=document.getElementById('flyingKiss');
+  const button=document.getElementById('flyingKissButton');
+  const opening=contents.classList.contains('hidden');
+  contents.classList.toggle('hidden');
+  button.setAttribute('aria-expanded',String(opening));
+ } 
   function showGate(){document.getElementById('welcome').classList.add('hidden');document.getElementById('gate').classList.remove('hidden')}
   function unlock(){const raw=document.getElementById('answer').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');const accepted=['11feb2024402am','11february2024402am','11feb20240402am','11february20240402am','11022024402am','110220240402am','11022024402','110220240402','11feb2024402','11february2024402','11feb20240402','11february20240402'];if(accepted.includes(raw)){document.getElementById('gate').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}else{document.getElementById('error').textContent='Not quite… try the day and time again 💓'}}
   function revealSurprise(){document.getElementById('surpriseMessage').classList.remove('hidden');document.getElementById('surpriseButton').textContent='Your surprise is open 💗';document.getElementById('surpriseMessage').scrollIntoView({behavior:'smooth',block:'center'})}
