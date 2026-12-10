@@ -369,6 +369,27 @@
     <img src="file_000000006c2c81faa3e9c08de03cbb08.png" alt="Our First Lip Kiss">
   </div>
 </section> 
+     <button class="date-card" type="button" onclick="startFirstMeet()" aria-expanded="false" id="firstMeetButton">
+  Our First Real Meet 🫂❤️
+  <small>2 March 2025</small>
+</button>
+
+<section class="date-details hidden" id="firstMeet">
+  <h3>Our First Real Meet 🥹❤️</h3>
+  <p>The Day Dreams Became Reality.</p>
+
+  <p>That day, I finally got to see you in front of me. A moment I had waited for so long. ❤️</p>
+
+  <button class="date-card" type="button" onclick="unlockFirstMeetPhoto()">
+    Open Our First Meet Photo 📸💓
+  </button>
+
+  <div id="firstMeetPhoto" class="hidden">
+    <img src="file_00000000fff88211bfc2599cc70ab92c.png"
+         alt="Our first real meet"
+         style="width:100%;border-radius:16px;margin-top:12px;">
+  </div>
+</section>
       </div>
     </section>
 
@@ -492,7 +513,46 @@ function startTwinningDay(){
   contents.classList.toggle('hidden');
   button.setAttribute('aria-expanded',String(opening));
  }
-  function showGate(){document.getElementById('welcome').classList.add('hidden');document.getElementById('gate').classList.remove('hidden')}
+ function startFirstMeet(){
+  const details=document.getElementById('firstMeet');
+  const button=document.getElementById('firstMeetButton');
+
+  if(!details.classList.contains('hidden')){
+    details.classList.add('hidden');
+    button.setAttribute('aria-expanded','false');
+    return;
+  }
+
+  const answer=prompt("Humari first real meet kis date ko hui thi aur us din tumne kis colour ki kurti pehni thi? 🫂❤️");
+
+  if(answer===null) return;
+
+  if(answer.trim().toLowerCase().replace(/\s+/g,'')==="2march2025blue"){
+    details.classList.remove('hidden');
+    button.setAttribute('aria-expanded','true');
+  }else{
+    alert("Itni special date bhi bhool gyi Babu? 🥺😂");
+  }
+}
+
+function unlockFirstMeetPhoto(){
+  const photo=document.getElementById('firstMeetPhoto');
+
+  if(!photo.classList.contains('hidden')){
+    photo.classList.add('hidden');
+    return;
+  }
+
+  const answer=prompt("Our secret photo password kya hai? 🔐💓");
+
+  if(answer===null) return;
+
+  if(answer.trim()==="2730"){
+    photo.classList.remove('hidden');
+  }else{
+    alert("Wrong password Babu! 😂❤️");
+  }
+} function showGate(){document.getElementById('welcome').classList.add('hidden');document.getElementById('gate').classList.remove('hidden')}
   function unlock(){const raw=document.getElementById('answer').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');const accepted=['11feb2024402am','11february2024402am','11feb20240402am','11february20240402am','11022024402am','110220240402am','11022024402','110220240402','11feb2024402','11february2024402','11feb20240402','11february20240402'];if(accepted.includes(raw)){document.getElementById('gate').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}else{document.getElementById('error').textContent='Not quite… try the day and time again 💓'}}
   function revealSurprise(){document.getElementById('surpriseMessage').classList.remove('hidden');document.getElementById('surpriseButton').textContent='Your surprise is open 💗';document.getElementById('surpriseMessage').scrollIntoView({behavior:'smooth',block:'center'})}
   document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
