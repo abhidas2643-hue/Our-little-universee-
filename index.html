@@ -215,7 +215,6 @@
       <button type="button" id="noLoveButton"
               onpointerenter="runAwayNo()"
               onpointerdown="noLovePunch()"
-              onclick="noLovePunch()"
               style="background:#777;color:white;border:0;border-radius:25px;padding:12px 28px;font-size:16px;">
         NO 🙈
       </button>
@@ -718,10 +717,31 @@ function noLovePunch(){
   const glove = document.getElementById('lovePunchGlove');
 
   overlay.classList.remove('hidden');
+  overlay.style.display = 'flex';
 
-  glove.style.animation = 'none';
-  void glove.offsetWidth;
-  glove.style.animation = '';
+  glove.style.fontSize = '150px';
+  glove.style.opacity = '1';
+
+  glove.animate([
+    {
+      transform: 'translate(-110vw, 80px) scale(0.25) rotate(-60deg)'
+    },
+    {
+      transform: 'translate(0, 0) scale(1.7) rotate(15deg)',
+      offset: 0.65
+    },
+    {
+      transform: 'translate(15px, 0) scale(1.3) rotate(-8deg)',
+      offset: 0.82
+    },
+    {
+      transform: 'translate(0, 0) scale(1.5) rotate(0deg)'
+    }
+  ], {
+    duration: 750,
+    easing: 'cubic-bezier(.15,.8,.3,1)',
+    fill: 'forwards'
+  });
 
   document.body.classList.remove('love-screen-shake');
   void document.body.offsetWidth;
@@ -730,7 +750,8 @@ function noLovePunch(){
   setTimeout(() => {
     document.body.classList.remove('love-screen-shake');
     overlay.classList.add('hidden');
-  }, 1800);
+    overlay.style.display = 'none';
+  }, 2000);
 }
 </script>
 </body>
